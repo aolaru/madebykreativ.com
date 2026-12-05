@@ -168,7 +168,7 @@ test("desktop More supports keyboard dismissal and all secondary destinations", 
   const more = page.locator(".site-nav-more");
   await more.locator("summary").click();
   await expect(more.getByRole("link")).toHaveText([
-    "Websites",
+    "Projects",
     "Apps",
     "Resources",
     "Updates",

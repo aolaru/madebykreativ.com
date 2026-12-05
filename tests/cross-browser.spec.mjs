@@ -2,6 +2,8 @@ import { test, expect } from "@playwright/test";
 
 test("Updates separate articles from the website changelog", async ({ page }) => {
   await page.goto("/updates/");
+  await expect(page.getByRole("group", { name: "Filter by type" })).toBeVisible();
+  await expect(page.getByRole("group", { name: "Filter by topic" })).toBeVisible();
   await page.getByRole("button", { name: "Articles", exact: true }).click();
   await expect(page.locator('[data-news-entry]:visible').first()).toHaveAttribute("data-news-group", "articles");
   await expect(page).toHaveURL(/kind=articles/);

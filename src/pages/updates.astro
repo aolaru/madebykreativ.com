@@ -45,7 +45,9 @@ const formatDate = (date: string) =>
         placeholder="Search releases and changes"
       />
     </label>
-    <div class="news-filter-row" role="group" aria-label="Filter updates">
+    <p class="updates-filter-help">Choose a type or topic to filter the archive.</p>
+    <p class="updates-filter-label">Type</p>
+    <div class="news-filter-row" role="group" aria-label="Filter by type">
       <button
         class="status-filter-button"
         type="button"
@@ -56,6 +58,9 @@ const formatDate = (date: string) =>
       </button>
       <button class="status-filter-button" type="button" data-news-filter="articles" aria-pressed="false">Articles</button>
       <button class="status-filter-button" type="button" data-news-filter="changelog" aria-pressed="false">Changelog</button>
+    </div>
+    <p class="updates-filter-label">Topic</p>
+    <div class="news-filter-row" role="group" aria-label="Filter by topic">
       {kinds.map((kind) => (
         <button
           class="status-filter-button"

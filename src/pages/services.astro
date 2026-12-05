@@ -6,6 +6,7 @@ import EngagementPackages from "../components/EngagementPackages.astro";
 import CaseStudyCard from "../components/CaseStudyCard.astro";
 import InquiryTools from "../components/InquiryTools.astro";
 import { caseStudies } from "../data/caseStudies";
+import { inquiryPath } from "../data/engagements";
 import {
   buildUrl,
   createBreadcrumbSchema,
@@ -20,6 +21,13 @@ import {
   projectProcess,
 } from "../data/services";
 const pageTitle = "Software Development Services | Made by KREATIV";
+const serviceInquiryIds: Record<string, string> = {
+  "software-qa": "qa-audit",
+  wordpress: "wordpress-repair",
+  "chrome-extensions": "chrome-extension",
+  android: "android-app",
+  "web-tools": "web-tool",
+};
 ---
 
 <BaseLayout
@@ -86,6 +94,11 @@ const pageTitle = "Software Development Services | Made by KREATIV";
       Indicative EUR starting prices. Follow Scope and details for inputs,
       deliverables and exclusions; the final proposal defines the agreed work.
     </p>
+    <p class="services-price-note">
+      A starting engagement could cover one reproducible WordPress issue, an
+      agreed set of web journeys, or a small set of API scenarios. Broader
+      coverage, additional integrations or ongoing support need a separate scope.
+    </p>
   </section>
 
   <section class="services-section" aria-labelledby="services-heading">
@@ -120,9 +133,9 @@ const pageTitle = "Software Development Services | Made by KREATIV";
             </ul>
             <p class="service-scope">{service.scope}</p>
           </details>
-          <dl class="service-prices">
+          {service.id !== "software-qa" && <dl class="service-prices">
             {service.prices.length ? (
-              service.prices.map((price) => (
+              service.prices.filter((price) => service.id !== "wordpress" || price.label !== "Plugin fixes or customization").map((price) => (
                 <div>
                   <dt>{price.label}</dt>
                   <dd>
@@ -138,7 +151,8 @@ const pageTitle = "Software Development Services | Made by KREATIV";
                 </dd>
               </div>
             )}
-          </dl>
+          </dl>}
+          <div class="services-related">
           {(service.id === "wordpress" || service.id === "software-qa") && (
             <a
               class="cta"
@@ -147,6 +161,10 @@ const pageTitle = "Software Development Services | Made by KREATIV";
               Detailed service scope
             </a>
           )}
+          <a class="cta" href={inquiryPath(serviceInquiryIds[service.id])} data-service-cta>
+            Discuss {service.name}
+          </a>
+          </div>
         </article>
       ))}
     </div>

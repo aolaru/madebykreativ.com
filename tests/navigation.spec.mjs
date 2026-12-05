@@ -5,7 +5,7 @@ const navigation = [
   ["Work", "/work/", "/work/website-quality-checks/"],
   ["About", "/about/"],
   ["Contact", "/contact/"],
-  ["Websites", "/projects/", "/projects/kreativ-font/"],
+  ["Projects", "/projects/", "/projects/kreativ-font/"],
   ["Apps", "/apps/", "/apps/sharesafe/"],
   ["Resources", "/product-to-profit/", "/product-to-profit/idea-library/"],
   ["Updates", "/updates/"],

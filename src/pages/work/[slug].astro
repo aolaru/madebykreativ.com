@@ -52,6 +52,12 @@ const isApi = study.slug === "api-automation-demo";
   <section class="services-section" aria-label="Case study overview">
     <h2>At a glance</h2>
     <p>{study.overview}</p>
+    <nav class="client-section-nav" aria-label="Case study sections">
+      <a href="#case-problem">Problem</a>
+      <a href="#case-contribution">Contribution</a>
+      <a href="#case-testing">Testing and evidence</a>
+      <a href="#case-result">Result and limits</a>
+    </nav>
   </section>
   <figure class="case-study-figure">
     <img
@@ -115,11 +121,11 @@ const isApi = study.slug === "api-automation-demo";
         </a>
       </section>
     )}
-    <section class="services-section">
+    <section class="services-section" id="case-problem">
       <h2>The problem</h2>
       <p>{study.problem}</p>
     </section>
-    <section class="services-section">
+    <section class="services-section" id="case-contribution">
       <h2>My contribution</h2>
       <p>{study.contribution}</p>
     </section>
@@ -132,7 +138,7 @@ const isApi = study.slug === "api-automation-demo";
         </div>
       ))}
     </section>
-    <section class="services-section">
+    <section class="services-section" id="case-testing">
       <h2>{study.testingTitle}</h2>
       <p>{study.testing}</p>
       <ul class="case-evidence-links">
@@ -192,7 +198,7 @@ const isApi = study.slug === "api-automation-demo";
         </a>
       </section>
     )}
-    <section class="services-section">
+    <section class="services-section" id="case-result">
       <h2>The result and its limits</h2>
       <p>{study.result}</p>
     </section>

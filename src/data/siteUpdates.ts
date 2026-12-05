@@ -10,6 +10,9 @@ export interface SiteUpdate {
 }
 
 export const siteUpdates: SiteUpdate[] = [
+  {id:"client-experience-december",date:"2026-12-05",kind:"Update",title:"Client and mobile experience refined",description:"Clarified service offers and inquiry paths, improved case-study navigation and the mobile project preview, and organized Updates filters.",href:"/services/"},
+  {id:"dependency-audit-december",date:"2026-12-05",kind:"Fix",title:"Dependency security checks restored",description:"Updated build dependencies to resolve security advisories and restored the deployment workflow."},
+  {id:"homepage-and-updates-refinements",date:"2026-12-05",kind:"Update",title:"Homepage and Updates made easier to explore",description:"Shortened homepage offers, added the API demonstration, improved inquiry email drafts and separated article and changelog filters.",href:"/updates/"},
   {id:"direct-project-inquiries",date:"2026-11-13",kind:"New",title:"Project inquiries can be sent directly from the website",description:"Added validated Cloudflare email delivery, sending confirmation, rate limits and native no-JavaScript submissions. Email-draft and copy alternatives remain available. Private briefs are excluded from analytics.",href:"/contact/"},
   {id:"client-journey-refinement",date:"2026-11-13",kind:"Update",title:"Services simplified and Work added to primary navigation",description:"Shortened Services, moved the full portfolio to Work, made project inquiry actions consistent and clarified direct collaboration and availability.",href:"/services/"},
   {id:"synthetic-api-automation-demo",date:"2026-11-13",kind:"New",title:"Runnable Java API testing demonstration published",description:"Added a synthetic RestAssured and JUnit example, ten isolated contract checks, run instructions, a source-linked verification snapshot and its own CI workflow. No client data or production API is involved.",href:"/work/api-automation-demo/"},

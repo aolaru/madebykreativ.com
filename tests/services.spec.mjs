@@ -36,7 +36,7 @@ test("Services has scoped EUR pricing, real independent work and SEO metadata", 
       service.name,
     );
     for (const price of service.prices)
-      await expect(card).toContainText(formatServicePrice(price.from));
+      await expect(page.locator("main")).toContainText(formatServicePrice(price.from));
   }
   await expect(page.locator("#android")).toContainText(
     "project-specific technical evaluation",

@@ -71,7 +71,7 @@ test("Homepage leads with hiring and keeps resources secondary", async ({
   await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
     "Made by Kreativ",
   );
-  await expect(hero).toContainText("Custom software. Built and tested.");
+  await expect(hero).toContainText("WordPress fixes, web QA and API testing.");
   await expect(
     hero.getByRole("link", { name: "Discuss Your Project" }),
   ).toHaveAttribute("href", "/contact/#project-inquiry");
@@ -105,6 +105,27 @@ test("Homepage leads with hiring and keeps resources secondary", async ({
     "About",
     "Contact",
   ]);
+});
+
+test("Each service has a matching preselected inquiry", async ({ page }) => {
+  const cases = [["chrome-extensions", "chrome-extension"], ["android", "android-app"], ["web-tools", "web-tool"], ["wordpress", "wordpress-repair"], ["software-qa", "qa-audit"]];
+  await page.goto("/services/");
+  for (const [service, option] of cases) {
+    const link = page.locator(`#${service} a[data-service-cta]`);
+    await expect(link).toHaveAttribute("href", `/contact/?service=${option}#project-inquiry`);
+  }
+  await page.goto("/contact/?service=chrome-extension#project-inquiry");
+  await expect(page.getByLabel("Project type")).toHaveValue("chrome-extension");
+});
+
+test("Mobile hero links a loaded project preview to its case study", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const preview = page.locator(".home-hero-preview");
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveAttribute("href", "/work/wordpress-link-reporting/");
+  await expect(preview.locator("img")).toHaveJSProperty("complete", true);
+  expect(await preview.locator("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
 });
 
 test("Focused offers, evidence and service articles are connected and indexed", async ({
