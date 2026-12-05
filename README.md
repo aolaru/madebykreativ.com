@@ -235,6 +235,28 @@ GET `/api/inquiry` returns readiness without sending mail. Do not probe POST
 repeatedly on production: use the unit/browser mocks, then one clearly marked
 synthetic delivery check to the owner's existing inbox when authorized.
 
+### Inquiry Inbox Routing
+
+On November 13, 2026, the owner approved a recipient-side Gmail rule matching
+all four criteria: sender `info@madebykreativ.com`, the existing private verified
+destination, subject containing `Website inquiry`, and body phrase
+`Website project inquiry`. Matching messages receive the `Project Inquiries`
+label, stay out of Spam, are marked important and categorized as Primary. The
+rule does not archive, delete, forward or mark messages as read. Other mail,
+including direct customer emails outside this form, keeps normal filtering.
+
+Preserve these fixed sender, subject and body-prefix values in the Worker. If
+they or the destination change, update and test the recipient's rule as well.
+This narrow convenience rule is not proof of sender identity: forged messages
+matching its criteria could also bypass spam classification. Keep server-side
+validation and rate limits enabled; do not replace it with a domain-wide allowlist.
+
+The domain publishes SPF, DKIM and non-enforcing DMARC (`v=DMARC1; p=none`).
+SPF, domain-aligned DKIM and DMARC passed the delivery checks. Authentication and a
+recipient rule do not guarantee provider availability or delivery of every
+future message. Verify new delivery tests in the mailbox, not just the form's
+confirmation, and never count synthetic tests as client leads or revenue.
+
 ### Outcome Reporting
 
 `npm run leads -- report` shows received, qualified, proposal and paid stages by

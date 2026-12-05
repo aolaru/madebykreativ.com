@@ -42,6 +42,7 @@ export const caseStudies = [
     product: "Kreativ Report Broken Link",
     summary:
       "A focused plugin connecting visitor reports to a moderation and CSV-export workflow in WordPress.",
+    overview: "Visitors can report broken links and site owners can review, filter and export those reports in WordPress. This is an independently published plugin, not a client commission.",
     image: "/services/work/report-broken-link.webp",
     imageAlt:
       "The published WordPress dashboard for reviewing broken-link reports.",
@@ -90,6 +91,7 @@ export const caseStudies = [
     product: "Made by KREATIV",
     summary:
       "An actual stale-stylesheet incident turned into a reproducible finding and a deployment regression check.",
+    overview: "A stale stylesheet broke the layout of this site after deployment. I investigated the delivery problem and added checks to catch the same failure in future releases.",
     image: "/services/hero-work.webp",
     imageAlt:
       "Real product screenshots from the Services page affected by the stylesheet incident.",
@@ -133,6 +135,7 @@ caseStudies.push({
   category: "API automation demonstration",
   product: "Synthetic order API",
   summary: "Ten isolated Java, RestAssured and JUnit checks covering authentication, contracts, errors and a deliberately invalid response.",
+  overview: "This runnable demonstration shows how a small API test suite can check authentication, response contracts and error handling. It uses a synthetic local API, not a client system.",
   image: "/services/work/api-demo-report.webp",
   imageAlt: "A verified local test-report snapshot for the synthetic API demonstration.",
   width: 1200,

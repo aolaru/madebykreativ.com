@@ -9,6 +9,7 @@ export async function getUpdates() {
     title: entry.data.title,
     description: entry.data.description,
     href: `/news/${entry.id.replace(/\.md$/, "")}/`,
+    group: "articles",
   }));
   const seen = new Set<string>();
   const aliases: Record<string, string> = {
@@ -18,7 +19,7 @@ export async function getUpdates() {
     "how-much-music-release": "how-much-music-live",
   };
   const seenIds = new Set<string>();
-  return [...announcements, ...siteUpdates]
+  return [...announcements, ...siteUpdates.map((entry) => ({ ...entry, group: "changelog" }))]
     .filter((record) => {
       const key = `${record.date}:${record.title.toLowerCase()}`;
       const id = aliases[record.id] || record.id;

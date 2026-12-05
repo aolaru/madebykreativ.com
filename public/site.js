@@ -267,6 +267,7 @@ import { appStoreHref } from "/app-attribution.mjs";
       const body = [
         "Hello Andrei,", "",
         `Name: ${data.get("name") || "Not provided"}`,
+        `Preferred reply email: ${data.get("email") || "Not provided"}`,
         `Project type: ${select.selectedOptions[0].textContent}`,
         `Brief description: ${String(data.get("summary")).trim()}`, "",
         `Required functionality: ${String(data.get("functionality") || "To discuss").trim()}`,
@@ -373,7 +374,8 @@ import { appStoreHref } from "/app-attribution.mjs";
       entries.forEach((entry) => {
         const category = entry.getAttribute("data-news-category") || "";
         const searchable = entry.getAttribute("data-news-search") || "";
-        const categoryMatches = state.category === "all" || category === state.category;
+        const group = entry.getAttribute("data-news-group") || "";
+        const categoryMatches = state.category === "all" || category === state.category || group === state.category;
         const queryMatches = !state.query || searchable.includes(state.query);
         const visible = categoryMatches && queryMatches;
         entry.hidden = !visible || (moreButton && visibleCount >= state.limit);

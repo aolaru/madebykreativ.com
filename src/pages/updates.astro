@@ -54,6 +54,8 @@ const formatDate = (date: string) =>
       >
         All
       </button>
+      <button class="status-filter-button" type="button" data-news-filter="articles" aria-pressed="false">Articles</button>
+      <button class="status-filter-button" type="button" data-news-filter="changelog" aria-pressed="false">Changelog</button>
       {kinds.map((kind) => (
         <button
           class="status-filter-button"
@@ -85,6 +87,7 @@ const formatDate = (date: string) =>
         class="updates-list-item"
         data-news-entry
         data-news-category={entry.kind}
+        data-news-group={entry.group}
         data-news-search={`${entry.title} ${entry.description} ${entry.kind}`.toLowerCase()}
       >
         <time datetime={entry.date}>{formatDate(entry.date)}</time>

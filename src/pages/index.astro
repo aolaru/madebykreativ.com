@@ -52,6 +52,7 @@ const latest = (await getCollection("news")).sort(
       Andrei Olaru · Around 15 years in professional software QA · Direct
       collaboration
     </p>
+    <p class="services-hero-note"><a href="/work/wordpress-link-reporting/">View the WordPress project</a></p>
   </header>
 
   <section class="services-section" aria-labelledby="home-engagements-heading">
@@ -64,7 +65,7 @@ const latest = (await getCollection("news")).sort(
         All development services
       </a>
     </div>
-    <EngagementPackages compact />
+    <EngagementPackages compact brief />
     <p class="services-price-note">
       Indicative EUR starting prices. Scope, deliverables and the final
       quotation are agreed before work starts.
@@ -82,7 +83,7 @@ const latest = (await getCollection("news")).sort(
       </a>
     </div>
     <div class="case-grid">
-      {caseStudies.slice(0, 2).map((study) => (
+      {caseStudies.map((study) => (
         <CaseStudyCard study={study} />
       ))}
     </div>

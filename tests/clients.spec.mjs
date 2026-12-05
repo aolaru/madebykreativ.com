@@ -197,6 +197,7 @@ test("Project brief validation, email draft and clipboard keep visitor data loca
   const summary =
     "PRIVATE-BRIEF-EXAMPLE: exported rows do not match the selected filter <script>bad()</script>";
   await page.getByLabel("What needs building or fixing?").fill(summary);
+  await page.getByLabel("Reply email").fill("visitor@example.com");
   await page.getByText("Additional project details (optional)").click();
   await page
     .getByLabel("Required functionality (optional)")
@@ -212,6 +213,7 @@ test("Project brief validation, email draft and clipboard keep visitor data loca
     .getByLabel("Email draft", { exact: true })
     .inputValue();
   expect(draft).toContain(summary);
+  expect(draft).toContain("Preferred reply email: visitor@example.com");
   expect(draft).toContain("Approximate budget (EUR): 650");
   expect(draft).toContain("Desired deadline: 2026-12-15");
   const mail = new URL(

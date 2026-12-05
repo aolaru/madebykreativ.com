@@ -1,5 +1,16 @@
 import { test, expect } from "@playwright/test";
 
+test("Updates separate articles from the website changelog", async ({ page }) => {
+  await page.goto("/updates/");
+  await page.getByRole("button", { name: "Articles", exact: true }).click();
+  await expect(page.locator('[data-news-entry]:visible').first()).toHaveAttribute("data-news-group", "articles");
+  await expect(page).toHaveURL(/kind=articles/);
+  await page.getByRole("button", { name: "Changelog", exact: true }).click();
+  await expect(page.locator('[data-news-entry]:visible').first()).toHaveAttribute("data-news-group", "changelog");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Changelog", exact: true })).toHaveAttribute("aria-pressed", "true");
+});
+
 test("Skip navigation lands after the shared header", async ({
   page,
   browserName,

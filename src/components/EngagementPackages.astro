@@ -4,8 +4,9 @@ import { formatServicePrice } from "../data/services";
 interface Props {
   service?: string;
   compact?: boolean;
+  brief?: boolean;
 }
-const { service, compact = false } = Astro.props;
+const { service, compact = false, brief = false } = Astro.props;
 const packages = engagementPackages.filter(
   (item) => !service || item.service === service,
 );
@@ -30,11 +31,11 @@ const packages = engagementPackages.filter(
           <h4>Agreed deliverables</h4>
         </>
       )}
-      <ul>
+      {!brief && <ul>
         {item.deliverables.map((text) => (
           <li>{text}</li>
         ))}
-      </ul>
+      </ul>}
       {!compact && <p class="services-price-note">{item.excludes}</p>}
       <div class="engagement-actions">
         <a
@@ -42,10 +43,11 @@ const packages = engagementPackages.filter(
           href={inquiryPath(item.id)}
           data-service-cta
           data-package={item.id}
+          aria-label={`Discuss ${item.name}`}
         >
           Discuss this project
         </a>
-        <a href={`/services/${item.service}/`}>Scope and details</a>
+        <a href={`/services/${item.service}/`} aria-label={`${item.name} scope and details`}>Scope and details</a>
       </div>
     </article>
   ))}
