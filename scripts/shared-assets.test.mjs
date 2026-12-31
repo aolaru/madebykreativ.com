@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { assetVersion } from "../src/data/assets.ts";
 import { sharedAssetReferences, verifyAssetVersion } from "./shared-assets.mjs";
+import { optimize } from "svgo";
 
 const css = ".services-work-grid { display: grid; }";
 const js = "console.log('current behavior');";
@@ -32,4 +33,11 @@ test("HTML checks reject unversioned, missing, duplicate and external shared ass
 test("production checks reject stale CSS even when it returns HTTP 200", () => {
   const url = sharedAssetReferences(html).get("/style.css");
   assert.throws(() => verifyAssetVersion(url, "/* stylesheet from an older deployment */"), /cached content/);
+});
+
+test("SVG selector optimization works with the patched domutils override", () => {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg"><style>g .hot { fill: red }</style><g><path class="hot" d="M0 0h10v10z"/></g></svg>';
+  const result = optimize(svg, { plugins: [{ name: "inlineStyles", params: { onlyMatchedOnce: false } }] });
+  assert.match(result.data, /style="fill:red"/);
+  assert.doesNotMatch(result.data, /<style>/);
 });

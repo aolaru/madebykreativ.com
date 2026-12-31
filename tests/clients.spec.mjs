@@ -108,11 +108,11 @@ test("Homepage leads with hiring and keeps resources secondary", async ({
 });
 
 test("Each service has a matching preselected inquiry", async ({ page }) => {
-  const cases = [["chrome-extensions", "chrome-extension"], ["android", "android-app"], ["web-tools", "web-tool"], ["wordpress", "wordpress-repair"], ["software-qa", "qa-audit"]];
+  const cases = [["chrome-extensions", "chrome-extension"], ["android", "android-app"], ["web-tools", "web-tool"], ["wordpress", null], ["software-qa", null]];
   await page.goto("/services/");
   for (const [service, option] of cases) {
     const link = page.locator(`#${service} a[data-service-cta]`);
-    await expect(link).toHaveAttribute("href", `/contact/?service=${option}#project-inquiry`);
+    await expect(link).toHaveAttribute("href", option ? `/contact/?service=${option}#project-inquiry` : "/contact/#project-inquiry");
   }
   await page.goto("/contact/?service=chrome-extension#project-inquiry");
   await expect(page.getByLabel("Project type")).toHaveValue("chrome-extension");
@@ -126,6 +126,8 @@ test("Mobile hero links a loaded project preview to its case study", async ({ pa
   await expect(preview).toHaveAttribute("href", "/work/wordpress-link-reporting/");
   await expect(preview.locator("img")).toHaveJSProperty("complete", true);
   expect(await preview.locator("img").evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+  const image = await preview.locator("img").boundingBox();
+  expect(image.height / image.width).toBeLessThan(0.7);
 });
 
 test("Focused offers, evidence and service articles are connected and indexed", async ({

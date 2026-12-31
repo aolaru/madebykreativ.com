@@ -73,8 +73,7 @@ import {
         <thead>
           <tr>
             <th scope="col">Product</th>
-            <th scope="col">Start with</th>
-            <th scope="col">Leave with</th>
+            <th scope="col">What it helps you do</th>
             <th scope="col">Price</th>
           </tr>
         </thead>
@@ -92,8 +91,7 @@ import {
                   {product.shortTitle}
                 </a>
               </th>
-              <td data-label="Start with">{product.requiredInput}</td>
-              <td data-label="Leave with">{product.output}</td>
+              <td data-label="What it helps you do">{product.promise}</td>
               <td data-label="Price">
                 <strong class="ptp-table-price">{product.price}</strong>
               </td>

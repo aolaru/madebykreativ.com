@@ -343,7 +343,8 @@ import { appStoreHref } from "/app-attribution.mjs";
       return;
     }
 
-    const categories = new Set([...filterButtons].map((button) => button.dataset.newsFilter));
+    const types = new Set(["articles", "changelog"]);
+    const topics = new Set([...filterButtons].filter((button) => button.dataset.newsAxis === "topic").map((button) => button.dataset.newsFilter));
     const pageSize = 12;
     let state;
 
@@ -351,18 +352,24 @@ import { appStoreHref } from "/app-attribution.mjs";
       const params = new URLSearchParams(window.location.search);
       const page = Number(params.get("page"));
       state = {
-        category: categories.has(params.get("kind")) ? params.get("kind") : "all",
+        type: types.has(params.get("kind")) ? params.get("kind") : "all",
+        topic: topics.has(params.get("topic")) ? params.get("topic") : topics.has(params.get("kind")) ? params.get("kind") : "all",
         query: (params.get("q") || "").trim().toLowerCase(),
         limit: Number.isSafeInteger(page) && page > 0 ? Math.min(page, Math.ceil(entries.length / pageSize)) * pageSize : pageSize
       };
       searchInput.value = params.get("q") || "";
-      filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.newsFilter === state.category)));
+      updateFilterButtons();
+    }
+
+    function updateFilterButtons() {
+      filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.newsFilter === state[button.dataset.newsAxis])));
     }
 
     function writeUrlState(push = false) {
       const url = new URL(window.location.href);
-      for (const key of ["kind", "q", "page"]) url.searchParams.delete(key);
-      if (state.category !== "all") url.searchParams.set("kind", state.category);
+      for (const key of ["kind", "topic", "q", "page"]) url.searchParams.delete(key);
+      if (state.type !== "all") url.searchParams.set("kind", state.type);
+      if (state.topic !== "all") url.searchParams.set(state.type === "all" ? "kind" : "topic", state.topic);
       if (searchInput.value.trim()) url.searchParams.set("q", searchInput.value.trim());
       if (state.limit > pageSize) url.searchParams.set("page", String(Math.ceil(state.limit / pageSize)));
       url.hash = "";
@@ -375,7 +382,7 @@ import { appStoreHref } from "/app-attribution.mjs";
         const category = entry.getAttribute("data-news-category") || "";
         const searchable = entry.getAttribute("data-news-search") || "";
         const group = entry.getAttribute("data-news-group") || "";
-        const categoryMatches = state.category === "all" || category === state.category || group === state.category;
+        const categoryMatches = (state.topic === "all" || category === state.topic) && (state.type === "all" || group === state.type);
         const queryMatches = !state.query || searchable.includes(state.query);
         const visible = categoryMatches && queryMatches;
         entry.hidden = !visible || (moreButton && visibleCount >= state.limit);
@@ -392,14 +399,14 @@ import { appStoreHref } from "/app-attribution.mjs";
 
     filterButtons.forEach((button) => {
       button.addEventListener("click", () => {
-        state.category = button.getAttribute("data-news-filter") || "all";
+        const axis = button.dataset.newsAxis;
+        if (axis !== "type" && axis !== "topic") return;
+        state[axis] = button.dataset.newsFilter || "all";
         state.limit = 12;
-        filterButtons.forEach((item) => {
-          item.setAttribute("aria-pressed", item === button ? "true" : "false");
-        });
+        updateFilterButtons();
         writeUrlState(true);
         applyNewsFilters();
-        trackEvent("News Filter", { category: state.category });
+        trackEvent("News Filter", { category: state[axis] });
       });
     });
 
@@ -423,11 +430,12 @@ import { appStoreHref } from "/app-attribution.mjs";
       const index = [...entries].findIndex((entry) => entry.id === id);
       if (index < 0) return;
       if (entries[index].hidden) {
-        state.category = "all";
+        state.type = "all";
+        state.topic = "all";
         state.query = "";
         searchInput.value = "";
         state.limit = Math.max(state.limit, Math.ceil((index + 1) / pageSize) * pageSize);
-        filterButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.newsFilter === "all")));
+        updateFilterButtons();
         applyNewsFilters();
       }
       entries[index].tabIndex = -1;

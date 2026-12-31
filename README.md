@@ -285,6 +285,12 @@ lazy. Linkinator's scoped `glob` override selects the patched 14.x API until its
 upstream range catches up. Local link validation exercises it; do not use the
 audit tool's suggested breaking downgrade. Dependabot proposes compatible updates
 weekly; deployment checks block high-severity advisories and use bounded job times.
+The scoped `css-select` override temporarily uses `domutils` 4.1.2 or newer to
+avoid the high-severity advisories in 3.x. This crosses its declared major-version
+range; the SVG selector optimization regression test covers the site's build use,
+not every possible selector. Remove the override when upstream supports a patched
+version and re-run the build and browser checks. Moderate build-tool advisories
+in `css-what` and `glob` remain; monitor upstream rather than forcing a downgrade.
 
 ## Redirects
 

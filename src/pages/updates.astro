@@ -45,27 +45,30 @@ const formatDate = (date: string) =>
         placeholder="Search releases and changes"
       />
     </label>
-    <p class="updates-filter-help">Choose a type or topic to filter the archive.</p>
+    <p class="updates-filter-help">Filter by type, topic, or both.</p>
     <p class="updates-filter-label">Type</p>
     <div class="news-filter-row" role="group" aria-label="Filter by type">
       <button
         class="status-filter-button"
         type="button"
         data-news-filter="all"
+        data-news-axis="type"
         aria-pressed="true"
       >
         All
       </button>
-      <button class="status-filter-button" type="button" data-news-filter="articles" aria-pressed="false">Articles</button>
-      <button class="status-filter-button" type="button" data-news-filter="changelog" aria-pressed="false">Changelog</button>
+      <button class="status-filter-button" type="button" data-news-filter="articles" data-news-axis="type" aria-pressed="false">Articles</button>
+      <button class="status-filter-button" type="button" data-news-filter="changelog" data-news-axis="type" aria-pressed="false">Changelog</button>
     </div>
     <p class="updates-filter-label">Topic</p>
     <div class="news-filter-row" role="group" aria-label="Filter by topic">
+      <button class="status-filter-button" type="button" data-news-filter="all" data-news-axis="topic" aria-pressed="true">All topics</button>
       {kinds.map((kind) => (
         <button
           class="status-filter-button"
           type="button"
           data-news-filter={kind}
+          data-news-axis="topic"
           aria-pressed="false"
         >
           {kind}

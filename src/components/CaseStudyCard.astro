@@ -29,6 +29,7 @@ const { study } = Astro.props;
       <a href={caseStudyPath(study.slug)}>{study.shortTitle}</a>
     </h3>
     <p>{study.summary}</p>
+    <p><strong>Evidence:</strong> {study.proof}</p>
     <a class="cta" href={caseStudyPath(study.slug)}>
       Read the case study
     </a>

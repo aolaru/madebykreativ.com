@@ -217,7 +217,7 @@ a {
     padding-bottom: 0;
   }
   .home-hero-preview { display: block; margin: 1.25rem auto 0; max-width: 360px; color: var(--accent); font-size: 0.9rem; font-weight: 700; }
-  .home-hero-preview img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center top; border: 1px solid var(--card-border); }
+  .home-hero-preview img { display: block; width: 100%; height: auto; aspect-ratio: auto; border: 1px solid var(--card-border); }
   .home-hero-preview span { display: block; margin-top: 0.5rem; }
 }
 .engagement-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1rem; margin-block: 1.2rem; }

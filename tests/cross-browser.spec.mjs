@@ -7,6 +7,13 @@ test("Updates separate articles from the website changelog", async ({ page }) =>
   await page.getByRole("button", { name: "Articles", exact: true }).click();
   await expect(page.locator('[data-news-entry]:visible').first()).toHaveAttribute("data-news-group", "articles");
   await expect(page).toHaveURL(/kind=articles/);
+  await page.getByRole("button", { name: "Engineering", exact: true }).click();
+  await expect(page).toHaveURL(/kind=articles.*topic=Engineering/);
+  await expect(page.getByRole("button", { name: "Articles", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[data-news-entry]:visible').first()).toHaveAttribute("data-news-category", "Engineering");
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Engineering", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await page.getByRole("button", { name: "All topics", exact: true }).click();
   await page.getByRole("button", { name: "Changelog", exact: true }).click();
   await expect(page.locator('[data-news-entry]:visible').first()).toHaveAttribute("data-news-group", "changelog");
   await page.reload();
@@ -126,7 +133,7 @@ test("Updates preserve filters and loading more moves focus into new entries", a
   await page.getByRole("button", { name: "Fix", exact: true }).click();
   await expect(page).toHaveURL(/kind=Fix/);
   await page.goBack();
-  await expect(page.locator('[data-news-filter="all"]')).toHaveAttribute(
+  await expect(page.locator('[data-news-axis="type"][data-news-filter="all"]')).toHaveAttribute(
     "aria-pressed",
     "true",
   );

@@ -20,6 +20,7 @@ const packages = engagementPackages.filter(
         From <strong>{formatServicePrice(item.from)}</strong>
       </p>
       <p>{item.summary}</p>
+      {compact && !brief && <p><strong>Best for:</strong> {item.buyer}</p>}
       {!compact && (
         <>
           <dl class="engagement-fit">
