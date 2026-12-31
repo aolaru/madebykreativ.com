@@ -10,6 +10,11 @@ const { service, compact = false, brief = false } = Astro.props;
 const packages = engagementPackages.filter(
   (item) => !service || item.service === service,
 );
+const evidence: Record<string, { href: string; label: string }> = {
+  "qa-audit": { href: "/work/website-quality-checks/#qa-report", label: "View a sample QA finding" },
+  "wordpress-repair": { href: "/work/wordpress-link-reporting/", label: "See WordPress plugin work" },
+  "api-automation": { href: "/work/api-automation-demo/#api-demo-report", label: "See the API test example" },
+};
 ---
 
 <div class:list={["engagement-grid", compact && "engagement-grid-compact"]}>
@@ -49,6 +54,7 @@ const packages = engagementPackages.filter(
           Discuss this project
         </a>
         <a href={`/services/${item.service}/`} aria-label={`${item.name} scope and details`}>Scope and details</a>
+        <a href={evidence[item.id].href}>{evidence[item.id].label}</a>
       </div>
     </article>
   ))}

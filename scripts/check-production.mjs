@@ -9,6 +9,7 @@ const routes = [
   "/services/",
   "/services/wordpress/",
   "/services/qa-api-testing/",
+  "/services/chrome-extension/",
   "/work/",
   "/work/website-quality-checks/",
   "/work/api-automation-demo/",

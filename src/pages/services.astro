@@ -151,10 +151,10 @@ const serviceInquiryIds: Record<string, string> = {
             )}
           </dl>}
           <div class="services-related">
-          {(service.id === "wordpress" || service.id === "software-qa") && (
+          {(service.id === "wordpress" || service.id === "software-qa" || service.id === "chrome-extensions") && (
             <a
               class="cta"
-              href={`/services/${service.id === "wordpress" ? "wordpress" : "qa-api-testing"}/`}
+              href={`/services/${service.id === "wordpress" ? "wordpress" : service.id === "chrome-extensions" ? "chrome-extension" : "qa-api-testing"}/`}
             >
               Detailed service scope
             </a>

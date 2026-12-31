@@ -1,0 +1,52 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import HeroHeader from "../../components/HeroHeader.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import ServiceWorkCard from "../../components/ServiceWorkCard.astro";
+import { inquiryPath } from "../../data/engagements";
+import { selectedServiceWork } from "../../data/services";
+import { createBreadcrumbSchema, createPageSchema } from "../../data/site";
+
+const path = "/services/chrome-extension/";
+const title = "Chrome Extension Development | Made by KREATIV";
+const description = "Scoped Chrome extensions for a specific workflow, with agreed permissions, testing and handover.";
+const examples = selectedServiceWork.filter((work) => work.category === "Chrome extension");
+---
+
+<BaseLayout title={title} description={description} canonicalPath={path} structuredData={[
+  createPageSchema({ name: title, description, path }),
+  createBreadcrumbSchema([{ name: "Home", path: "/" }, { name: "Services", path: "/services/" }, { name: "Chrome extensions", path }]),
+]}>
+  <HeroHeader eyebrow="Work directly with Andrei Olaru" title="Chrome Extension Development" tagline="A focused browser tool for a repetitive task or a specific website workflow.">
+    <div slot="afterTagline" class="landing-actions">
+      <a class="button-cta button-cta-primary" href={inquiryPath("chrome-extension")} data-service-cta>Discuss Your Project</a>
+      <a class="button-cta button-cta-secondary" href="#extension-work">See Relevant Work</a>
+    </div>
+  </HeroHeader>
+  <Breadcrumbs items={[{ label: "Home", href: "/" }, { label: "Services", href: "/services/" }, { label: "Chrome extensions" }]} />
+  <section class="services-section">
+    <p class="eyebrow">A focused starting point</p>
+    <h2>One useful browser workflow</h2>
+    <p>A small extension MVP starts from <strong>€500</strong>. The final quote depends on the agreed workflow, supported sites, permissions, integrations and testing. This is not a fixed quote or an ongoing maintenance agreement.</p>
+    <ul class="client-outcomes">
+      <li>Agree the initial user journey, supported websites and requested browser permissions.</li>
+      <li>Build a focused Manifest V3 extension with the agreed popup or options interface.</li>
+      <li>Test the agreed behavior and provide setup and handover notes.</li>
+    </ul>
+  </section>
+  <section class="services-section client-scope-grid" aria-label="Scope and preparation">
+    <div><h2>What to bring</h2><ul><li>Describe the repetitive task and its desired result.</li><li>Identify the websites, data and integrations involved.</li><li>Share public examples; send credentials only through an agreed secure channel.</li></ul></div>
+    <div><h2>Agree before work starts</h2><ul><li>Browser versions, permissions and privacy requirements.</li><li>Acceptance checks, source delivery and any store publication support.</li><li>Third-party fees and future maintenance, if needed, scoped separately.</li></ul></div>
+  </section>
+  <section class="services-section" id="extension-work">
+    <p class="eyebrow">Independent published work</p>
+    <h2>Examples in the Chrome Web Store</h2>
+    <p>These are independently published products, not commissioned client projects.</p>
+    <div class="services-work-grid">{examples.map((work) => <ServiceWorkCard work={work} />)}</div>
+  </section>
+  <section class="services-project-cta">
+    <h2>Discuss your browser workflow</h2>
+    <p>Share the task and the sites involved. I'll review the fit and availability before a proposal.</p>
+    <a class="button-cta button-cta-primary" href={inquiryPath("chrome-extension")} data-service-cta>Discuss Your Project</a>
+  </section>
+</BaseLayout>

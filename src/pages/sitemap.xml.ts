@@ -8,6 +8,7 @@ import { caseStudies, caseStudyPath } from "../data/caseStudies";
 const staticRoutes = [
   { path: "/", changefreq: "weekly", priority: "1.0" },
   { path: "/services/", changefreq: "monthly", priority: "0.9" },
+  { path: "/services/chrome-extension/", changefreq: "monthly", priority: "0.8" },
   { path: "/work/", changefreq: "monthly", priority: "0.8" },
   { path: "/product-to-profit/", changefreq: "monthly", priority: "0.9" },
   { path: "/product-to-profit/idea-library/", changefreq: "monthly", priority: "0.8" },

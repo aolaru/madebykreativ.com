@@ -7,6 +7,7 @@ import CaseStudyCard from "../../components/CaseStudyCard.astro";
 import InquiryTools from "../../components/InquiryTools.astro";
 import { serviceLandingPages, inquiryPath } from "../../data/engagements";
 import { caseStudies } from "../../data/caseStudies";
+import { qaSample } from "../../data/caseStudies";
 import {
   buildUrl,
   createBreadcrumbSchema,
@@ -100,6 +101,17 @@ const packageId =
       and agreed testing determine the final proposal.
     </p>
   </section>
+  {service.slug === "qa-api-testing" && (
+    <section class="services-section" aria-labelledby="sample-finding-heading">
+      <p class="eyebrow">Sample deliverable · Independent work</p>
+      <h2 id="sample-finding-heading">A QA finding in practice</h2>
+      <p><strong>Issue:</strong> {qaSample.title}</p>
+      <p><strong>Observed:</strong> {qaSample.actual}</p>
+      <p><strong>Resolution:</strong> {qaSample.resolution}</p>
+      <p class="services-price-note">This is a sample from my own website, not a client audit. A project report reflects its agreed scope.</p>
+      <a class="cta" href="/work/website-quality-checks/#qa-report">Read the complete sample finding</a>
+    </section>
+  )}
   <section
     class="services-section client-scope-grid"
     aria-label="Scope and preparation"

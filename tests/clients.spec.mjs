@@ -118,6 +118,21 @@ test("Each service has a matching preselected inquiry", async ({ page }) => {
   await expect(page.getByLabel("Project type")).toHaveValue("chrome-extension");
 });
 
+test("Packages link to relevant evidence and the extension service is discoverable", async ({ page, request }) => {
+  await page.goto("/services/");
+  await expect(page.locator('[data-package="qa-audit"] a[href="/work/website-quality-checks/#qa-report"]').first()).toBeVisible();
+  await expect(page.locator('[data-package="wordpress-repair"] a[href="/work/wordpress-link-reporting/"]').first()).toBeVisible();
+  await expect(page.locator('[data-package="api-automation"] a[href="/work/api-automation-demo/#api-demo-report"]').first()).toBeVisible();
+  await expect(page.locator('#chrome-extensions a[href="/services/chrome-extension/"]')).toBeVisible();
+  await page.goto("/services/chrome-extension/");
+  await expect(page.locator('[data-service-work]')).toHaveCount(2);
+  await expect(page.getByText("not commissioned client projects")).toBeVisible();
+  await expect(page.getByRole("link", { name: "Discuss Your Project" }).first()).toHaveAttribute("href", "/contact/?service=chrome-extension#project-inquiry");
+  expect(await (await request.get("/sitemap.xml")).text()).toContain("https://madebykreativ.com/services/chrome-extension/");
+  await page.goto("/services/qa-api-testing/");
+  await expect(page.getByRole("heading", { name: "A QA finding in practice" })).toBeVisible();
+});
+
 test("Mobile hero links a loaded project preview to its case study", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");

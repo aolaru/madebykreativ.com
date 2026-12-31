@@ -23,7 +23,7 @@ const requiredRoutes = [...productRoutes, ...websiteRoutes, "/services/", "/news
 requiredRoutes.push("/work/api-automation-demo/", "/news/kreativ-tools-maintenance-resumed/");
 
 requiredRoutes.push("/apps/kreativ-fancy-text/", "/news/fancy-text-png-designs-android-kreativ/");
-requiredRoutes.push("/contact/", "/services/wordpress/", "/services/qa-api-testing/", "/work/", "/work/wordpress-link-reporting/", "/work/website-quality-checks/", "/news/wordpress-repair-project-brief/", "/news/what-a-focused-qa-audit-delivers/");
+requiredRoutes.push("/contact/", "/services/wordpress/", "/services/qa-api-testing/", "/services/chrome-extension/", "/work/", "/work/wordpress-link-reporting/", "/work/website-quality-checks/", "/news/wordpress-repair-project-brief/", "/news/what-a-focused-qa-audit-delivers/");
 
 const productAssets = [
   "services/work/api-demo-report.webp", "work/api-automation-demo/report.json",

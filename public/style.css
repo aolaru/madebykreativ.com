@@ -187,6 +187,7 @@ a {
 @media (max-width: 700px) {
   .home-services-callout { flex-direction: column; align-items: flex-start; }
   .services-hero { padding: 1rem 0 10.5rem; background-size: 600px auto; }
+  .services-hero:not(.client-home-hero) { background: none; padding-bottom: 1rem; }
   .services-hero h1 { font-size: 2rem; }
   .services-hero .landing-actions { flex-direction: row; }
   .services-hero .landing-actions .button-cta { width: auto; flex: 1; padding-inline: 0.65rem; font-size: 0.85rem; text-align: center; }
